@@ -1,206 +1,152 @@
 # Ruby Bootcamp Executions
 
-This repository contains hands-on Ruby execution examples completed as part of the Ruby Bootcamp.
+This repository contains executable Ruby programs created while completing a Ruby Bootcamp. Each file demonstrates Ruby concepts through simple, practical examples that can be executed directly.
 
-Each topic includes practical Ruby programs demonstrating Ruby concepts, syntax, and execution examples.
+The repository covers all **78 topics** from the Day 1–Day 3 Ruby Bootcamp gap analysis, including Ruby fundamentals, collections, object-oriented programming, file handling, regular expressions, metaprogramming, and modern Ruby features. :contentReference[oaicite:0]{index=0}
 
 ## Repository Structure
 
 ```
-ruby-bootcamp-executions/
-
-├── Day1_Ruby_Bootcamp/
-
-├── Day2_Ruby_Bootcamp/
-
-└── Day3_Ruby_Bootcamp/
+Ruby-Bootcamp/
+│
+├── README.md
+├── Day1_Ruby_Basics.rb
+├── Day2_Ruby_Intermediate.rb
+└── Day3_Ruby_Advanced.rb
 ```
 
-## Day 1 - Ruby Fundamentals
+## Topics Covered
 
-Topics Covered:
+### Day 1 – Ruby Fundamentals
+- Ruby Environment & RVM
+- Pry Basics
+- Ruby Design Philosophy
+- Integer Iteration
+- Bignum, Rational & Complex Numbers
+- String Methods
+- Heredoc
+- Frozen String Literals
+- Symbol#to_proc
+- Object Equality (`==`, `eql?`, `equal?`)
+- `freeze` & `frozen?`
+- Variable Sigils
+- Splat Operator
+- Ignored Variables (`_`)
+- Conditional Assignment (`&&=`)
+- `if` / `elsif`
+- `case` with Range, Class & Regex
+- `redo`
+- `retry`
+- Argument Forwarding (`...`)
 
-### Environment Setup & Ruby Philosophy
-- IRB
-- Pry
-- puts
-- print
-- p
-- pp
+### Day 2 – Collections & Object-Oriented Programming
+- Array Literals
+- `Array.new`
+- Array Slicing
+- `compact`
+- `uniq`
+- `concat` vs `+`
+- `zip`
+- `product`
+- `combination`
+- `permutation`
+- `tally`
+- `min_by`
+- `max_by`
+- `minmax`
+- `Hash#dig`
+- `Hash#store`
+- `merge!`
+- `to_a`
+- `to_h`
+- `any?`
+- `all?`
+- `none?`
+- `sort_by`
+- `each_with_object`
+- `Range#cover?`
+- `Range#include?`
+- Endless & Beginless Ranges
+- `take`
+- `take_while`
+- `drop`
+- `drop_while`
+- `flat_map`
+- `collect_concat`
+- `block_given?`
+- `&block`
+- `&method`
+- Proc vs Lambda
+- Operator Overloading
+- `is_a?`
+- `instance_of?`
+- `private`
+- `protected`
+- `method_defined?`
+- `instance_methods`
+- `public_instance_methods`
+- Ruby Object Hierarchy
 
-### Core Data Types & Literals
-- Integer
-- Float
-- String
-- Symbol
-- Boolean
-- nil
-- Object Identity
-
-### Variables, Constants & Assignment
-- Variables
-- Constants
-- Multiple Assignment
-- Conditional Assignment
-- Safe Navigation Operator
-
-### Control Flow
-- if
-- unless
-- Postfix conditions
-- Ternary operator
-- case-when
-
-### Loops & Iteration
-- while
-- until
-- loop
-- times
-- upto
-- downto
-- for-in
-
-### Methods
-- Method definition
-- Arguments
-- Default arguments
-- Keyword arguments
-- Splat arguments
-- Implicit return
-- Alias methods
-
-
-## Day 2 - Ruby Collections & Object-Oriented Programming
-
-Topics Covered:
-
-### Arrays
-- Array creation
-- Accessing elements
-- Mutation
-- Searching
-- Sorting
-- Set operations
-- Iteration
-
-### Hashes
-- Hash creation
-- Adding and updating values
-- Querying
-- Transformation
-- Grouping
-- Aggregation
-
-### Ranges & Enumerable
-- Range creation
-- Inclusive and exclusive ranges
-- Enumerable methods
-- map
-- select
-- reject
-- find
-- reduce
-- group_by
-- Lazy Enumerators
-
-### Blocks, Procs & Lambdas
-- Blocks
-- yield
-- Closures
-- Proc
-- Lambda
-- Arity
-
-### Classes & Objects
-- Classes
-- Objects
-- initialize
-- attr_accessor
-- self
-- Comparable
-
-### Inheritance & Method Lookup Chain
-- Inheritance
-- Method overriding
-- super
-- ancestors
-- Access control
-
-
-## Day 3 - Advanced Ruby Concepts
-
-Topics Covered:
-
-### Modules & Mixins
-- Namespaces
-- include
-- extend
-- prepend
-- Comparable
-- Enumerable
-
-### Exception Handling
-- begin
-- rescue
-- else
-- ensure
+### Day 3 – Advanced Ruby
+- Module Constants
+- `raise`
+- Bare `raise`
 - Custom Exceptions
-- raise
-- retry
-
-### File I/O & Standard Library
-- File operations
-- Dir operations
+- Inline Rescue
+- `File.foreach`
+- File Path Methods
+- `Pathname`
+- `Tempfile`
+- `__FILE__`
+- `__dir__`
 - JSON
 - CSV
-- require
-
-### String Manipulation & Regular Expressions
-- String operations
-- gsub
-- scan
-- match
-- Regular Expressions
-- Capturing groups
-- Named captures
-
-### Metaprogramming Introduction
-- define_method
-- method_missing
-- respond_to_missing?
-- send
-- class_eval
-- instance_eval
-
-### Functional Patterns & Modern Ruby
-- tap
-- then
+- `require`
+- `require_relative`
+- `load`
+- `$LOAD_PATH`
+- `format`
+- Regex Flags
+- Non-Greedy Quantifiers
+- `Regexp.new`
+- `Regexp.escape`
+- `MatchData`
+- Global Match Variables
+- `public_send`
+- `send`
+- Monkey Patching
+- Refinements
+- `instance_exec`
 - Pattern Matching
-- Struct
-- Data objects
-- Functional programming patterns
-
+- Pin Operator
+- `deconstruct`
+- `deconstruct_keys`
+- Numbered Block Parameters
+- Endless Methods
+- `Data.define`
 
 ## How to Run
 
-Ensure Ruby is installed:
+Check your Ruby version:
 
 ```bash
 ruby --version
 ```
 
-Run any Ruby file using:
+Run any execution file:
 
 ```bash
-ruby filename.rb
+ruby Ruby_A.rb
 ```
 
-Example:
+```bash
+ruby Part_B.rb
+```
 
 ```bash
-ruby Day1_Ruby_Bootcamp/01_environment_setup.rb
+ruby Part_C.rb
 ```
 
 ## Purpose
 
-The purpose of this repository is to maintain practical Ruby execution examples and demonstrate understanding of Ruby concepts through hands-on implementation.
+This repository serves as a personal Ruby learning reference containing executable examples for core and advanced Ruby concepts. It was created to reinforce understanding through hands-on coding and to track progress while completing the Ruby Bootcamp.

@@ -146,6 +146,9 @@ ruby Part_B.rb
 ```bash
 ruby Part_C.rb
 ```
+```bash
+ruby Part_D.rb
+```
 
 ## Purpose
 

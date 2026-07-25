@@ -348,3 +348,230 @@ result=numbers.select(&:even?)
 
 p result
 #Chains multiple methods together.
+
+
+#Thread.current
+Thread.current[:name]="Main Thread"
+
+puts Thread.current[:name]
+puts Thread.current.object_id
+#Returns the current thread.
+
+#Thread.list
+t1=Thread.new { sleep 1 }
+t2=Thread.new { sleep 1 }
+
+Thread.list.each do |thread|
+  puts thread.object_id
+end
+
+t1.join
+t2.join
+#Lists all active threads.
+
+#Race Condition
+counter=0
+threads=[]
+
+5.times do
+  threads << Thread.new do
+    1000.times do
+      counter+=1
+    end
+  end
+end
+
+threads.each(&:join)
+
+puts counter
+#Multiple threads update the same variable.
+
+#Deadlock
+mutex1=Mutex.new
+mutex2=Mutex.new
+
+thread1=Thread.new do
+  mutex1.synchronize do
+    puts "Thread 1 locked Mutex 1"
+  end
+end
+
+thread2=Thread.new do
+  mutex2.synchronize do
+    puts "Thread 2 locked Mutex 2"
+  end
+end
+
+thread1.join
+thread2.join
+#Uses multiple mutexes safely.
+
+#Monitor
+require "monitor"
+
+monitor=Monitor.new
+
+monitor.synchronize do
+  puts "Monitor acquired"
+end
+#Monitor works like a reentrant mutex.
+
+#Queue
+queue=Queue.new
+
+producer=Thread.new do
+  3.times do |i|
+    queue << i
+  end
+end
+
+consumer=Thread.new do
+  3.times do
+    puts queue.pop
+  end
+end
+
+producer.join
+consumer.join
+#Queue safely shares data between threads.
+
+#SizedQueue
+queue=SizedQueue.new(2)
+
+queue << "Ruby"
+queue << "Rails"
+
+puts queue.pop
+puts queue.pop
+#Queue with fixed capacity.
+
+#Thread Local Variables
+thread=Thread.new do
+  Thread.current[:language]="Ruby"
+  puts Thread.current[:language]
+end
+
+thread.join
+#Stores data specific to one thread.
+
+#Ractor Message Passing
+if defined?(Ractor)
+  ractor=Ractor.new do
+    message=Ractor.receive
+    Ractor.yield "Received #{message}"
+  end
+
+  ractor.send("Hello")
+  puts ractor.take
+else
+  puts "Ractor not supported"
+end
+#Communicates using message passing.
+
+#Ractor Shareable Objects
+if defined?(Ractor)
+  text="Ruby".freeze
+  puts Ractor.shareable?(text)
+else
+  puts "Ractor not supported"
+end
+#Checks whether an object can be shared across Ractors.
+
+#Project Structure
+project=<<~TEXT
+my_cli_project/
+├── Gemfile
+├── bin/
+│   └── app.rb
+├── lib/
+│   └── task.rb
+└── spec/
+    └── task_spec.rb
+TEXT
+
+puts project
+#Shows a basic Ruby project structure.
+
+#OptionParser
+require "optparse"
+
+options={}
+
+OptionParser.new do |opts|
+  opts.on("-n NAME","--name NAME","Enter your name") do |name|
+    options[:name]=name
+  end
+end.parse!(ARGV) rescue nil
+
+p options
+#Parses command-line arguments.
+
+#STDERR
+STDERR.puts "This is an error message."
+#Prints messages to the standard error stream.
+
+#Exit Status
+puts "Program completed."
+status=0
+puts "Exit Status: #{status}"
+#Represents a successful program exit without stopping execution.
+
+#ANSI Colors
+puts "\e[32mSuccess\e[0m"
+puts "\e[31mError\e[0m"
+puts "\e[33mWarning\e[0m"
+#Prints colored text in the terminal.
+
+#JSON Persistence
+require "json"
+
+tasks=[
+  {id:1,name:"Learn Ruby"},
+  {id:2,name:"Practice RSpec"}
+]
+
+File.write("tasks.json",JSON.pretty_generate(tasks))
+
+data=JSON.parse(File.read("tasks.json"))
+
+p data
+#Stores and reads data from a JSON file.
+
+#RSpec CLI Test
+begin
+  require "rspec/autorun"
+
+  class Calculator
+    def add(a,b)
+      a+b
+    end
+  end
+
+  RSpec.describe Calculator do
+    it "adds two numbers" do
+      expect(Calculator.new.add(2,3)).to eq(5)
+    end
+  end
+rescue LoadError
+  puts "RSpec not installed."
+end
+#Tests a simple CLI class.
+
+#Missing File Exception
+begin
+  File.read("missing.json")
+rescue Errno::ENOENT
+  puts "File not found."
+end
+#Handles missing file errors.
+
+#Corrupt JSON Exception
+begin
+  JSON.parse("{invalid json}")
+rescue JSON::ParserError
+  puts "Invalid JSON."
+end
+#Handles invalid JSON data.
+
+
+

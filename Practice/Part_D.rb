@@ -350,6 +350,7 @@ p result
 #Chains multiple methods together.
 
 
+
 #Thread.current
 Thread.current[:name]="Main Thread"
 
@@ -572,6 +573,5 @@ rescue JSON::ParserError
   puts "Invalid JSON."
 end
 #Handles invalid JSON data.
-
 
 

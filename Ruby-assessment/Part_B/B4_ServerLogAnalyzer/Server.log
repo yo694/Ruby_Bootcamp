@@ -1,0 +1,3 @@
+2024-01-15T14:32:01.123Z [INFO]  [web.request] GET /users/123 200 145ms uid=42
+2024-01-15T14:32:02.456Z [ERROR] [payment.svc] Stripe error: card_declined amt=99.99
+2024-01-15T14:32:03.789Z [WARN]  [worker.sync] Retry 2/3 job_id=abc-123 after=500ms

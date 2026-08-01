@@ -1,0 +1,22 @@
+{
+  "total_entries": 1,
+  "by_level": {
+    "warn": 1
+  },
+  "error_messages": [],
+  "slow_requests": [
+    {
+      "timestamp": "2024-01-15 14:32:03 UTC",
+      "level": "warn",
+      "component": "worker.sync",
+      "message": "Retry 2/3 job_id=abc-123 after=500ms",
+      "attrs": {
+        "job_id": "abc-123",
+        "after": "500ms"
+      }
+    }
+  ],
+  "components": {
+    "worker.sync": 1
+  }
+}

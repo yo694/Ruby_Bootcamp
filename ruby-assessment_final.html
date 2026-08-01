@@ -1,0 +1,620 @@
+<title>Ruby Language Mastery: 8-Hour Assessment</title>
+<style>
+:root {
+  --bg:#F3F2EF;--surface:#FFFFFF;--border:#DDDAD4;--ink:#1A1918;--ink2:#4A4845;--ink3:#6B6660;
+  --ruby:#8B0019;--ruby-bg:#FBF4F5;--ruby-bdr:#E5C8CC;
+  --code-bg:#0D1117;--code-txt:#C9D1D9;--code-kw:#79C0FF;--code-str:#A5D6A7;--code-cm:#8B949E;--code-num:#FF7B72;
+  --amber:#B45009;--amber-bg:#FEF3C7;--amber-bdr:#FCD34D;
+  --green:#166534;--green-bg:#F0FDF4;
+  --r:.75rem;--r-lg:1rem;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0D1117;--surface:#161B22;--border:#30363D;--ink:#E6EDF3;--ink2:#B1BAC4;--ink3:#8B949E;
+  --ruby:#FF6E7A;--ruby-bg:#1C1014;--ruby-bdr:#4A1F24;
+  --code-bg:#010409;--amber:#FCD34D;--amber-bg:#1C1400;--amber-bdr:#7C5C00;
+  --green:#3FB950;--green-bg:#0A1E0F;
+}}
+:root[data-theme="light"]{--bg:#F3F2EF;--surface:#FFFFFF;--border:#DDDAD4;--ink:#1A1918;--ink2:#4A4845;--ink3:#6B6660;--ruby:#8B0019;--ruby-bg:#FBF4F5;--ruby-bdr:#E5C8CC;--code-bg:#0D1117;--code-txt:#C9D1D9;--amber:#B45009;--amber-bg:#FEF3C7;--amber-bdr:#FCD34D;--green:#166534;--green-bg:#F0FDF4;}
+:root[data-theme="dark"]{--bg:#0D1117;--surface:#161B22;--border:#30363D;--ink:#E6EDF3;--ink2:#B1BAC4;--ink3:#8B949E;--ruby:#FF6E7A;--ruby-bg:#1C1014;--ruby-bdr:#4A1F24;--code-bg:#010409;--amber:#FCD34D;--amber-bg:#1C1400;--amber-bdr:#7C5C00;--green:#3FB950;--green-bg:#0A1E0F;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.65;padding:2rem 1rem 6rem}
+.wrap{max-width:880px;margin:0 auto}
+.exam-header{border-top:4px solid var(--ruby);padding-top:2rem;margin-bottom:2.5rem}
+.exam-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ruby);margin-bottom:.5rem}
+.exam-title{font-family:Georgia,'Times New Roman',Times,serif;font-size:2.4rem;font-weight:700;line-height:1.1;color:var(--ink);text-wrap:balance;margin-bottom:1rem}
+.exam-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .65rem;background:var(--surface);border:1px solid var(--border);border-radius:999px;font-size:.75rem;font-weight:600;color:var(--ink2)}
+.chip.ruby{background:var(--ruby-bg);border-color:var(--ruby-bdr);color:var(--ruby)}
+.exam-desc{font-size:.9rem;color:var(--ink2);max-width:64ch}
+.instructions{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ruby);border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:2rem;font-size:.85rem}
+.instructions h2{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ruby);margin-bottom:.75rem}
+.instructions ol{padding-left:1.25rem}
+.instructions li{margin-bottom:.35rem;color:var(--ink2)}
+.instructions strong{color:var(--ink)}
+.part-header{display:flex;align-items:baseline;gap:1.25rem;margin:3.5rem 0 2rem;padding-bottom:.75rem;border-bottom:2px solid var(--border)}
+.part-label{font-family:Georgia,'Times New Roman',serif;font-size:1.6rem;font-weight:700;color:var(--ruby);white-space:nowrap}
+.part-title{font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;color:var(--ink)}
+.part-meta{margin-left:auto;text-align:right;font-size:.75rem;color:var(--ink3);white-space:nowrap}
+.part-meta strong{display:block;font-size:.9rem;color:var(--amber)}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem}
+.q-head{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.q-num{flex-shrink:0;width:2rem;height:2rem;background:var(--ruby);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;margin-top:.1rem}
+.q-title{font-weight:700;font-size:1rem;color:var(--ink);flex:1}
+.q-title .day-tag{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:.1rem .4rem;margin-left:.5rem;vertical-align:middle}
+.marks-badge{flex-shrink:0;background:var(--amber-bg);border:1px solid var(--amber-bdr);color:var(--amber);font-size:.7rem;font-weight:700;border-radius:var(--r);padding:.2rem .5rem;white-space:nowrap}
+.q-body{font-size:.875rem;color:var(--ink2)}
+.q-body p{margin-bottom:.75rem}
+.q-body p:last-child{margin-bottom:0}
+.q-body ul,.q-body ol{padding-left:1.25rem;margin-bottom:.75rem}
+.q-body li{margin-bottom:.3rem}
+.q-body strong{color:var(--ink)}
+.sub-q{margin-bottom:1.25rem}
+.sub-q-label{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:.4rem}
+.sub-marks{display:inline-block;font-size:.65rem;font-weight:700;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-bdr);border-radius:4px;padding:.05rem .35rem;margin-left:.4rem}
+.code-block{background:var(--code-bg);border-radius:var(--r);overflow:hidden;margin:.75rem 0}
+.code-lang{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--code-cm);padding:.4rem .85rem;border-bottom:1px solid #1E2530}
+.code-block pre{margin:0;padding:.85rem 1rem;overflow-x:auto;font-family:'Cascadia Code','Fira Code',Consolas,'Courier New',monospace;font-size:.8rem;line-height:1.7;color:var(--code-txt);tab-size:2}
+.kw{color:var(--code-kw)}.str{color:var(--code-str)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}.mth{color:#D2A8FF}.cls{color:#FF9E3B}.sym{color:#79C0FF}
+.req-list{list-style:none;padding:0;margin:.75rem 0}
+.req-list li{display:flex;gap:.6rem;padding:.3rem 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--ink2)}
+.req-list li:last-child{border-bottom:none}
+.req-list li::before{content:'\203A';color:var(--ruby);font-weight:700;flex-shrink:0}
+.req-list strong{color:var(--ink)}
+.callout{border-radius:var(--r);padding:.75rem 1rem;font-size:.82rem;margin:.75rem 0;display:flex;gap:.6rem}
+.callout.info{background:var(--ruby-bg);border:1px solid var(--ruby-bdr);color:var(--ruby)}
+.callout.tip{background:var(--green-bg);border:1px solid #BBF7D0;color:var(--green)}
+.callout-icon{flex-shrink:0;font-style:normal}
+.score-table-wrap{overflow-x:auto;margin:1rem 0}
+.score-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.score-table th{text-align:left;padding:.5rem .75rem;background:var(--bg);border-bottom:2px solid var(--border);color:var(--ink3);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.score-table td{padding:.5rem .75rem;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:top}
+.score-table tr:last-child td{border-bottom:none}
+.score-table .total-row td{font-weight:700;color:var(--ink);border-top:2px solid var(--border)}
+.score-table a{color:var(--ruby);text-decoration:none;font-weight:700}
+.score-table a:hover{text-decoration:underline}
+.cap-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:1rem;overflow:hidden}
+.cap-section-head{background:var(--bg);padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.cap-section-head h3{font-size:.85rem;font-weight:700;color:var(--ink)}
+.cap-section-body{padding:1rem 1.25rem;font-size:.85rem;color:var(--ink2)}
+.cap-section-body p{margin-bottom:.5rem}
+@media(max-width:600px){.exam-title{font-size:1.8rem}.part-header{flex-wrap:wrap;gap:.5rem}.part-meta{margin-left:0;text-align:left}.q-head{flex-wrap:wrap}}
+</style>
+
+<div class="wrap">
+
+<header class="exam-header">
+  <div class="exam-eyebrow">Comprehensive Technical Assessment</div>
+  <h1 class="exam-title">Ruby Language Mastery: 8-Hour Assessment</h1>
+  <div class="exam-chips">
+    <span class="chip ruby">200 Marks</span>
+    <span class="chip ruby">8 Hours</span>
+    <span class="chip">Days 1&ndash;4 Coverage</span>
+    <span class="chip">Ruby 3.x</span>
+  </div>
+  <p class="exam-desc">An in-depth evaluation of Ruby fundamentals, object-oriented design, advanced language features, testing, and concurrency &mdash; structured to assess both conceptual understanding and hands-on engineering ability.</p>
+</header>
+
+<section class="instructions">
+  <h2>Instructions</h2>
+  <ol>
+    <li><strong>Total time: 8 hours.</strong> Allocate time proportional to marks: roughly 1 mark &asymp; 2.5 minutes.</li>
+    <li>Part A (Code Analysis, 60 marks, ~90 min) &rarr; Part B (Programming, 100 marks, ~210 min) &rarr; Part C (Capstone, 40 marks, ~180 min).</li>
+    <li>For output-prediction questions, write the <strong>exact output</strong> and explain the underlying mechanism.</li>
+    <li>All code must be Ruby 3.x compatible. Use <code>ruby -w</code> mentality &mdash; prefer idiomatic, warning-free code.</li>
+    <li>For Part B and C, write complete, runnable Ruby code. Use <code># frozen_string_literal: true</code> at the top of each file.</li>
+    <li>Do not use external gems in Part A or B. Part C may use the standard library only.</li>
+    <li>RSpec is required for all testing questions (Part B4 and Part C).</li>
+  </ol>
+</section>
+
+<div class="score-table-wrap">
+<table class="score-table">
+  <thead><tr><th>Part</th><th>Topic Coverage</th><th>Marks</th><th>Suggested Time</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#part-a">A: Code Analysis &amp; Theory</a></td><td>All Day 1&ndash;4 concepts (breadth)</td><td>60</td><td>~90 min</td></tr>
+    <tr><td><a href="#section-b1">B1: Enumerable Pipeline</a></td><td>Arrays, Hashes, Enumerable, Lazy</td><td>25</td><td>~35 min</td></tr>
+    <tr><td><a href="#section-b2">B2: OOP Design System</a></td><td>Classes, Modules, Comparable, Exceptions</td><td>25</td><td>~45 min</td></tr>
+    <tr><td><a href="#section-b3">B3: Metaprogramming DSL</a></td><td>define_method, method_missing, class_eval</td><td>25</td><td>~45 min</td></tr>
+    <tr><td><a href="#section-b4">B4: Regex &amp; File I/O</a></td><td>Regex, File, JSON, Error handling</td><td>25</td><td>~45 min</td></tr>
+    <tr><td><a href="#part-c">C: Capstone Project</a></td><td>Full integration: all Day 1&ndash;4 (Library System)</td><td>40</td><td>~180 min</td></tr>
+    <tr class="total-row"><td colspan="2">Total</td><td>200</td><td>480 min</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- PART A -->
+<div class="part-header" id="part-a">
+  <div class="part-label">Part A</div>
+  <div class="part-title">Code Analysis &amp; Theory</div>
+  <div class="part-meta"><strong>60 marks</strong>~90 minutes</div>
+</div>
+<div class="callout info">
+  <span class="callout-icon">&#x2139;</span>
+  <div>For each question, predict the <strong>exact output</strong> and provide a concise explanation of <em>why</em> the code behaves that way. Explanations carry up to half the marks per sub-question.</div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A1</div><div class="q-title">Core Types, Truthiness &amp; Object Identity <span class="day-tag">Day 1</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <p>Predict the exact output of each snippet and explain the behaviour.</p>
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>puts 10 / 4
+puts (10 / 4).class
+puts 10 / 4.0
+puts (10 / 4.0).class
+puts (10 / 4).eql?(10 / 4.0)
+puts (10 / 4) == (10 / 4.0)</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>str = "hello"; copy = str; str &lt;&lt; " ruby"
+puts str; puts copy; puts str.equal?(copy)
+frozen = "world".freeze
+begin; frozen &lt;&lt; "!"; rescue =&gt; e; puts e.class; end
+puts frozen</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(c)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>sym1 = :hello; sym2 = :hello; str1 = "hello"; str2 = "hello"
+puts sym1.equal?(sym2); puts str1.equal?(str2)
+puts sym1.object_id == sym2.object_id
+user = nil; puts user&amp;.name.inspect
+user = Struct.new(:name).new("Alice"); puts user&amp;.name
+begin; user&amp;.age; rescue NoMethodError; puts "NoMethodError raised"; end</pre></div>
+    </div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A2</div><div class="q-title">Variable Scope, Assignment &amp; Closures <span class="day-tag">Day 1</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">2 marks</span>
+      <p>What are the final values of <code>x</code> and <code>z</code>? What does <code>defined?(z)</code> return and why?</p>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>x = 10
+[1, 2, 3].each do |n|
+  x = n * 2
+  z = n * 3
+end
+puts x; puts defined?(z).inspect</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>a, *b, c = [10, 20, 30, 40, 50]
+puts a; puts b.inspect; puts c
+value = nil; value ||= "default"; puts value
+value ||= "second"; puts value
+count = 5; count &amp;&amp;= count + 1; puts count
+flag = nil; flag &amp;&amp;= "set"; puts flag.inspect</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(c)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>class Animal
+  @@count = 0; @species_name = "Animal"
+  def initialize(name); @name = name; @@count += 1; end
+  def self.count; @@count; end
+  def self.species; @species_name; end
+  def instance_species; @species_name.inspect; end
+end
+class Dog &lt; Animal; @species_name = "Canis lupus"; end
+Animal.new("Cat"); Dog.new("Rex"); Dog.new("Buddy")
+puts Animal.count; puts Dog.count
+puts Animal.species; puts Dog.species
+puts Dog.new("Fido").instance_species</pre></div>
+    </div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A3</div><div class="q-title">Method Arguments: Default, Keyword, Splat <span class="day-tag">Day 1</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">3 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>def build(a, b = a * 2, c: b + 1, **opts)
+  "a=#{a}, b=#{b}, c=#{c}, opts=#{opts}"
+end
+puts build(3)
+puts build(3, 10)
+puts build(3, c: 99)
+puts build(3, 10, c: 99, debug: true)</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">3 marks</span>
+      <p>Identify the <strong>bug</strong> in the method below. Explain what it does instead of what was intended, then write the corrected version.</p>
+      <div class="code-block"><div class="code-lang">ruby</div><pre># Intended: concatenate parts into a string, with optional separator
+def join_parts(*parts, separator = ", ")
+  parts.join(separator)
+end
+puts join_parts("a", "b", "c")
+puts join_parts("a", "b", " | ")</pre></div>
+    </div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A4</div><div class="q-title">Blocks, Procs, and Lambdas <span class="day-tag">Day 2</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>def test_proc
+  p = Proc.new { return "proc returned" }
+  p.call; "method end"
+end
+def test_lambda
+  l = lambda { return "lambda returned" }
+  l.call; "method end"
+end
+puts test_proc; puts test_lambda</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>loose  = proc   { |a, b, c| [a, b, c].inspect }
+strict = lambda { |a, b, c| [a, b, c].inspect }
+puts loose.call(1, 2)
+puts loose.call(1, 2, 3, 4)
+begin; strict.call(1, 2); rescue ArgumentError =&gt; e; puts "Error: #{e.message}"; end</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(c)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>def make_counter(start = 0)
+  count = start
+  { inc: -&gt; { count += 1 }, dec: -&gt; { count -= 1 },
+    value: -&gt; { count }, reset: -&gt;(n) { count = n } }
+end
+c = make_counter(10)
+c[:inc].call; c[:inc].call; c[:dec].call; puts c[:value].call
+c[:reset].call(0); c[:inc].call; puts c[:value].call</pre></div>
+    </div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A5</div><div class="q-title">Method Lookup Chain: include, prepend, inheritance <span class="day-tag">Day 2&ndash;3</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="code-block"><div class="code-lang">ruby</div><pre>module Timestamps
+  def describe; "[Timestamps] " + super; end
+end
+module Serializable
+  def describe; "[Serializable] " + super; end
+end
+class BaseRecord
+  def describe; "BaseRecord"; end
+end
+class User &lt; BaseRecord
+  include Timestamps; prepend Serializable
+end</pre></div>
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">2 marks</span><p>Write out <code>User.ancestors</code> in the correct order.</p></div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">4 marks</span><p>What does <code>User.new.describe</code> return? Trace the method lookup chain step by step.</p></div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A6</div><div class="q-title">Exception Handling: rescue, ensure, retry, re-raise <span class="day-tag">Day 3</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <p>Trace the execution and write the <strong>exact output</strong> in order. Justify each line.</p>
+    <div class="code-block"><div class="code-lang">ruby</div><pre>def parse_config(data)
+  result = begin
+    raise ArgumentError, "empty" if data.nil? || data.empty?
+    raise TypeError, "must be hash" unless data.is_a?(Hash)
+    data.transform_values(&amp;:to_s)
+  rescue ArgumentError =&gt; e; puts "ArgumentError: #{e.message}"; {}
+  rescue TypeError     =&gt; e
+    puts "TypeError: #{e.message}"
+    raise RuntimeError, "parse failed: #{e.message}"
+  ensure
+    puts "ensure for: #{data.inspect}"
+  end
+  puts "result: #{result.inspect}"; result
+end
+begin
+  parse_config(nil); parse_config([1, 2]); parse_config({a: 1})
+rescue RuntimeError =&gt; e; puts "Outer: #{e.message}"
+end</pre></div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A7</div><div class="q-title">Enumerable: tally, flat_map, each_with_object, lazy <span class="day-tag">Day 2</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>data = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3]
+p data.tally
+p data.tally.max_by { |_, count| count }
+p data.each_slice(3).map(&amp;:sum)</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">2 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>words = %w[apple banana cherry date elderberry fig]
+result = words.each_with_object(Hash.new(0)) { |w, h| h[w.length] += 1 }
+p result.sort.to_h
+p [[1,2],[3,4],[5,6]].flat_map { |a, b| [a + b, a * b] }</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(c)</span><span class="sub-marks">2 marks</span>
+      <p>What does this print? Would it work without <code>.lazy</code>? Explain.</p>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>result = (1..Float::INFINITY).lazy
+  .select { |n| n % 3 == 0 || n % 5 == 0 }
+  .map    { |n| n * n }
+  .first(5)
+p result</pre></div>
+    </div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A8</div><div class="q-title">Metaprogramming: define_method &amp; method_missing <span class="day-tag">Day 3</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">3 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>class Animal
+  ATTRS = [:name, :sound, :legs]
+  ATTRS.each do |attr|
+    define_method(attr)         { instance_variable_get("@#{attr}") }
+    define_method("#{attr}=") { |v| instance_variable_set("@#{attr}", v) }
+    define_method("#{attr}?") { !instance_variable_get("@#{attr}").nil? }
+  end
+end
+dog = Animal.new
+dog.name = "Rex"; dog.legs = 4
+puts dog.name; puts dog.sound?; puts dog.legs?
+puts dog.respond_to?(:name=)
+puts Animal.instance_methods(false).sort.inspect</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">3 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>class FlexHash
+  def initialize; @data = {}; end
+  def method_missing(name, *args)
+    key = name.to_s
+    if    key.end_with?("="); @data[key.chomp("=").to_sym] = args.first
+    elsif @data.key?(name);  @data[name]
+    else; super
+    end
+  end
+  def respond_to_missing?(name, include_private = false)
+    name.to_s.end_with?("=") || @data.key?(name) || super
+  end
+end
+h = FlexHash.new
+h.city = "London"; h.country = "UK"
+puts h.city
+puts h.missing.inspect rescue puts "NoMethodError"
+puts h.respond_to?(:city); puts h.respond_to?(:missing)</pre></div>
+    </div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A9</div><div class="q-title">Thread Safety &amp; Concurrency <span class="day-tag">Day 4</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">3 marks</span>
+      <ul>
+        <li>Identify the <strong>race condition</strong>: which lines are the critical section?</li>
+        <li>What is the range of possible final values?</li>
+        <li>Fix the class using a <code>Mutex</code> so the final value is always 100.</li>
+      </ul>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>class Counter
+  attr_reader :value
+  def initialize; @value = 0; end
+  def increment
+    temp = @value; sleep(0.0001); @value = temp + 1
+  end
+end
+c = Counter.new
+100.times.map { Thread.new { c.increment } }.each(&amp;:join)
+puts c.value</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">3 marks</span>
+      <p>Write a simple example demonstrating a <strong>deadlock</strong> with two Mutexes. Then explain two strategies to avoid it.</p>
+    </div>
+  </div>
+</div>
+
+<div class="q-card">
+  <div class="q-head"><div class="q-num">A10</div><div class="q-title">Modern Ruby 3.x: Pattern Matching &amp; Lazy Enumerators <span class="day-tag">Day 3&ndash;4</span></div><div class="marks-badge">6 marks</div></div>
+  <div class="q-body">
+    <div class="sub-q"><span class="sub-q-label">(a)</span><span class="sub-marks">3 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>responses = [
+  { status: 200, body: { user: { name: "Alice", role: :admin } } },
+  { status: 200, body: { user: { name: "Bob",   role: :guest } } },
+  { status: 404, error: "Not found" },
+  { status: 503, error: "Unavailable", retry_after: 30 },
+]
+responses.each do |r|
+  msg = case r
+  in { status: 200, body: { user: { name: String =&gt; n, role: :admin } } }; "Admin: #{n}"
+  in { status: 200, body: { user: { name: String =&gt; n } } };                  "User: #{n}"
+  in { status: (500..), error: String =&gt; msg, retry_after: Integer =&gt; wait }; "Server error, retry in #{wait}s: #{msg}"
+  in { status: (400..499), error: String =&gt; msg };                             "Client error: #{msg}"
+  end
+  puts msg
+end</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">(b)</span><span class="sub-marks">3 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>fib = Enumerator.new do |y|
+  a, b = 0, 1; loop { y &lt;&lt; a; a, b = b, a + b }
+end
+p fib.lazy.first(8)
+p fib.lazy.select(&amp;:even?).first(4)
+p fib.lazy.drop_while { |n| n &lt; 100 }.first(3)</pre></div>
+    </div>
+  </div>
+</div>
+
+<!-- PART B -->
+<div class="part-header" id="part-b">
+  <div class="part-label">Part B</div>
+  <div class="part-title">Programming Challenges</div>
+  <div class="part-meta"><strong>100 marks</strong>~210 minutes</div>
+</div>
+<div class="callout tip">
+  <span class="callout-icon">&#x2713;</span>
+  <div>Write <strong>complete, runnable Ruby 3.x code</strong>. Add <code># frozen_string_literal: true</code> to each file. Use idiomatic Ruby: avoid loops where Enumerable methods exist, keep methods under 10 lines, prefer guard clauses.</div>
+</div>
+
+<div class="q-card" id="section-b1">
+  <div class="q-head"><div class="q-num">B1</div><div class="q-title">Enumerable Data Pipeline: Stock Portfolio Analyzer <span class="day-tag">Day 2</span></div><div class="marks-badge">25 marks</div></div>
+  <div class="q-body">
+    <p>Implement the <code>PortfolioAnalyzer</code> class using <strong>Enumerable chain methods only</strong> (no <code>while</code>, <code>for</code>, or <code>until</code> loops).</p>
+    <div class="code-block"><div class="code-lang">ruby &mdash; given dataset</div><pre>TRANSACTIONS = [
+  { symbol: "AAPL", type: :buy,  price: 150.0, qty: 100, date: "2024-01-10" },
+  { symbol: "GOOG", type: :buy,  price: 140.0, qty: 50,  date: "2024-01-11" },
+  { symbol: "AAPL", type: :sell, price: 165.0, qty: 50,  date: "2024-01-15" },
+  { symbol: "MSFT", type: :buy,  price: 380.0, qty: 25,  date: "2024-01-16" },
+  { symbol: "AAPL", type: :buy,  price: 158.0, qty: 75,  date: "2024-01-17" },
+  { symbol: "GOOG", type: :sell, price: 155.0, qty: 30,  date: "2024-01-18" },
+  { symbol: "MSFT", type: :sell, price: 395.0, qty: 10,  date: "2024-01-20" },
+  { symbol: "AAPL", type: :sell, price: 170.0, qty: 80,  date: "2024-01-22" },
+]</pre></div>
+    <ul class="req-list">
+      <li><strong><code>net_position(symbol)</code></strong>: net quantity still held (total bought minus total sold). <span class="sub-marks">5 marks</span></li>
+      <li><strong><code>top_symbols_by_sell_revenue(n)</code></strong>: top <em>n</em> symbols by total sell revenue (price &times; qty) descending. <span class="sub-marks">5 marks</span></li>
+      <li><strong><code>daily_volume</code></strong>: Hash of <code>date &rarr; total traded value</code>, sorted by date ascending. <span class="sub-marks">6 marks</span></li>
+      <li><strong><code>department_stats</code></strong>: array of hashes <code>{ symbol:, buy_count:, sell_count:, total_invested:, total_returned: }</code>, sorted alphabetically. <span class="sub-marks">9 marks</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="q-card" id="section-b2">
+  <div class="q-head"><div class="q-num">B2</div><div class="q-title">Complete OOP Design: Notification System <span class="day-tag">Day 2&ndash;3</span></div><div class="marks-badge">25 marks</div></div>
+  <div class="q-body">
+    <p>Design a multi-channel notification system demonstrating classes, modules, inheritance, <code>Comparable</code>, access control, and custom exceptions.</p>
+    <div class="sub-q"><span class="sub-q-label">Exception Hierarchy</span><span class="sub-marks">3 marks</span>
+      <div class="code-block"><div class="code-lang">ruby</div><pre>class NotificationError   &lt; StandardError; end
+class DeliveryFailedError &lt; NotificationError; end
+class InvalidChannelError &lt; NotificationError; end
+class RateLimitError &lt; NotificationError
+  attr_reader :retry_after
+  def initialize(msg, retry_after:); super(msg); @retry_after = retry_after; end
+end</pre></div>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">Modules, Base Class, Subclasses &amp; Demo</span><span class="sub-marks">22 marks</span>
+      <ul class="req-list">
+        <li><strong>Formattable (include)</strong>: <code>format_for_channel(channel)</code> with plain/HTML/Markdown formatting; class method <code>supported_channels</code> via <code>extend</code></li>
+        <li><strong>Auditable (prepend)</strong>: wraps <code>deliver!</code>, records attempts in <code>@audit_log</code> (class instance variable)</li>
+        <li><strong>Notification base class</strong>: frozen <code>recipient</code>, <code>body</code>, <code>priority</code>; include <code>Comparable</code> by priority; abstract <code>deliver!</code>; private validation</li>
+        <li><strong>EmailNotification</strong>: <code>from_address</code>, raises <code>DeliveryFailedError</code> if recipient contains "invalid"</li>
+        <li><strong>SlackNotification</strong>: <code>channel</code> (must start with #), raises <code>RateLimitError</code> after 3 calls/second</li>
+        <li><strong>Demo</strong>: 4 notifications, sort by <code>Comparable</code>, deliver each with rescue, print audit log</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="q-card" id="section-b3">
+  <div class="q-head"><div class="q-num">B3</div><div class="q-title">Metaprogramming DSL: Attribute Validator <span class="day-tag">Day 3</span></div><div class="marks-badge">25 marks</div></div>
+  <div class="q-body">
+    <p>Build an <code>AttributeValidator</code> module with a declarative validation DSL. This must work exactly as shown:</p>
+    <div class="code-block"><div class="code-lang">ruby &mdash; target usage</div><pre>class User
+  include AttributeValidator
+  validates_attribute :name,  type: String,  presence: true, length: 2..50
+  validates_attribute :age,   type: Integer, range: 0..150
+  validates_attribute :email, type: String,  presence: true,
+                               format: /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i
+  validates_attribute :role,  type: Symbol,  inclusion: [:admin, :user, :guest]
+end
+puts u.valid?         # =&gt; true
+puts bad.errors.inspect
+# =&gt; ["name: length must be within 2..50", "age: must be within range 0..150",
+#     "email: format is invalid", "role: must be one of [:admin, :user, :guest]"]</pre></div>
+    <ul class="req-list">
+      <li><strong><code>validates_attribute</code></strong>: stores rules in <code>@_validations</code> (never <code>@@</code>) via <code>class &lt;&lt; self</code>. <span class="sub-marks">6 marks</span></li>
+      <li><strong>Dynamic accessors</strong> via <code>define_method</code>: getter/setter storing in <code>@_attrs</code>. <span class="sub-marks">5 marks</span></li>
+      <li><strong><code>valid?</code></strong>: runs all validations, populates <code>@_errors</code>, returns boolean. <span class="sub-marks">8 marks</span></li>
+      <li><strong>Validations:</strong> <code>type</code>, <code>presence</code>, <code>length</code>, <code>range</code>, <code>format</code>, <code>inclusion</code>. <span class="sub-marks">6 marks</span></li>
+    </ul>
+    <div class="callout info"><span class="callout-icon">&#x2139;</span><div>Inheritance must work: <code>AdminUser &lt; User</code> must inherit User&apos;s validations plus any it defines itself.</div></div>
+  </div>
+</div>
+
+<div class="q-card" id="section-b4">
+  <div class="q-head"><div class="q-num">B4</div><div class="q-title">Regex &amp; File I/O: Server Log Analyzer <span class="day-tag">Day 3</span></div><div class="marks-badge">25 marks</div></div>
+  <div class="q-body">
+    <p>Implement a <code>LogAnalyzer</code> class that parses structured server logs and generates a JSON report.</p>
+    <div class="code-block"><div class="code-lang">log format</div><pre>2024-01-15T14:32:01.123Z [INFO]  [web.request] GET /users/123 200 145ms uid=42
+2024-01-15T14:32:02.456Z [ERROR] [payment.svc] Stripe error: card_declined amt=99.99
+2024-01-15T14:32:03.789Z [WARN]  [worker.sync] Retry 2/3 job_id=abc-123 after=500ms</pre></div>
+    <div class="sub-q"><span class="sub-q-label">Part 1: parse_entry(line)</span><span class="sub-marks">10 marks</span>
+      <p>Use a single <strong>named-capture regex</strong>. Return <code>nil</code> for malformed lines. Parse <code>key=value</code> attrs via <code>scan</code>. Timestamp via <code>Time.parse</code>. Level as Symbol.</p>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">Part 2: analyze_file(path, slow_threshold_ms: 100)</span><span class="sub-marks">8 marks</span>
+      <p>Use <code>File.foreach</code>. Return <code>{ total_entries:, by_level:, error_messages:, slow_requests:, components: }</code>. Handle <code>Errno::ENOENT</code> and <code>Errno::EACCES</code>.</p>
+    </div>
+    <div class="sub-q"><span class="sub-q-label">Part 3: generate_report &amp; load_report</span><span class="sub-marks">7 marks</span>
+      <p>Serialize to JSON, create directory with <code>FileUtils.mkdir_p</code>, return bytes written. <code>load_report</code> deserializes with symbol keys.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PART C -->
+<div class="part-header" id="part-c">
+  <div class="part-label">Part C</div>
+  <div class="part-title">Capstone Project</div>
+  <div class="part-meta"><strong>40 marks</strong>~180 minutes</div>
+</div>
+<div class="callout info">
+  <span class="callout-icon">&#x2139;</span>
+  <div>This project integrates <strong>all</strong> Day 1&ndash;4 topics. Assessed on correctness, design quality, idiomatic Ruby, test coverage, and thread safety. Use the Ruby standard library only.</div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>Project: Library Book Management System</h3><div class="marks-badge">40 marks</div></div>
+  <div class="cap-section-body">
+    <p>Build a thread-safe, file-persistable <strong>library management system</strong> that tracks books, members, and borrowing records, backed by a JSON data file.</p>
+    <p>This exercises every concept from Days 1&ndash;4: classes, modules, inheritance, Comparable, Enumerable, blocks, metaprogramming, regex, exception handling, File I/O, concurrency, and RSpec.</p>
+  </div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>1 &middot; Domain Models &amp; Validation</h3><div class="marks-badge">8 marks</div></div>
+  <div class="cap-section-body">
+    <p><strong><code>Book</code></strong>: isbn, title, author, genre, copies_total, copies_available. ISBN must match <code>/\A97[89]-\d{1,5}-\d{1,7}-\d{1,6}-\d\z/</code>; raise <code>InvalidISBNError</code> if invalid. Include <code>Comparable</code> by title (case-insensitive). <code>available?</code> returns true when copies_available &gt; 0.</p>
+    <p><strong><code>Member</code></strong>: id (auto-incremented), name, email, borrowing_history. Email validated by regex. <code>active_loans</code> and <code>overdue_loans(as_of:)</code> methods.</p>
+    <p><strong><code>BorrowRecord</code></strong>: a <code>Struct</code> with isbn, member_id, borrowed_at, due_at, returned_at (nil until returned).</p>
+  </div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>2 &middot; Exception Hierarchy</h3><div class="marks-badge">3 marks</div></div>
+  <div class="cap-section-body">
+    <div class="code-block"><div class="code-lang">ruby</div><pre>class LibraryError         &lt; StandardError; end
+class InvalidISBNError     &lt; LibraryError;  end
+class InvalidEmailError    &lt; LibraryError;  end
+class BookNotFoundError    &lt; LibraryError;  end
+class MemberNotFoundError  &lt; LibraryError;  end
+class BookUnavailableError &lt; LibraryError;  end</pre></div>
+    <p><code>BookNotFoundError</code> and <code>MemberNotFoundError</code> expose the lookup key via <code>attr_reader</code>.</p>
+  </div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>3 &middot; Modules</h3><div class="marks-badge">8 marks</div></div>
+  <div class="cap-section-body">
+    <p><strong><code>Searchable</code></strong>: <code>search_books(query)</code> (lazy, case-insensitive), <code>books_by_genre(genre)</code>, <code>top_borrowed(n)</code>.</p>
+    <p><strong><code>Persistable</code></strong>: <code>save(path)</code> and class method <code>load(path)</code> (via <code>extend</code>). Handles <code>Errno::ENOENT</code> and <code>Errno::EACCES</code>.</p>
+    <p><strong><code>Auditable</code> (prepend)</strong>: wraps <code>borrow!</code> and <code>return!</code>, logs to <code>@transaction_log</code>. Exposed via <code>Library.transaction_log</code>.</p>
+  </div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>4 &middot; Library Class</h3><div class="marks-badge">9 marks</div></div>
+  <div class="cap-section-body">
+    <ul class="req-list">
+      <li><code>add_book(book)</code>, <code>register_member(member)</code> with uniqueness checks</li>
+      <li><code>borrow!(isbn, member_id, due_days: 14)</code> and <code>return!(isbn, member_id)</code> with correct exceptions</li>
+      <li>Dynamic finders via <code>define_method</code> for <code>FINDABLE_BOOK_ATTRS = %i[isbn title author genre]</code></li>
+      <li><code>method_missing</code> for <code>find_all_books_by_*</code> with correct <code>respond_to_missing?</code></li>
+      <li><code>borrow!</code> and <code>return!</code> wrapped in a <code>Mutex</code> for thread safety</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>5 &middot; Enumerable Reporting</h3><div class="marks-badge">4 marks</div></div>
+  <div class="cap-section-body">
+    <p><code>generate_report</code> built entirely with Enumerable chain methods returning: total_books, total_members, books_on_loan, overdue_count, most_active_member, genre_breakdown, availability_rate.</p>
+  </div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>6 &middot; Thread-Safety Demonstration</h3><div class="marks-badge">3 marks</div></div>
+  <div class="cap-section-body">
+    <p>Spawn 10 threads each attempting to borrow the same book (3 copies). Rescue <code>BookUnavailableError</code>. After joining all threads, assert <code>copies_available == 0</code> and exactly 3 borrow records exist.</p>
+  </div>
+</div>
+
+<div class="cap-section">
+  <div class="cap-section-head"><h3>7 &middot; RSpec Test Suite</h3><div class="marks-badge">5 marks</div></div>
+  <div class="cap-section-body">
+    <p>Write at least <strong>15 RSpec examples</strong> covering: model validations, Comparable sorting, <code>borrow!</code>/<code>return!</code> happy paths and all error cases, dynamic finders, <code>method_missing</code> patterns, JSON round-trip, and at least one <code>shared_examples</code> group.</p>
+  </div>
+</div>
+
+</div>
